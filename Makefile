@@ -5,7 +5,7 @@ VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 RELEASE_DIR ?= dist
 DEV_MARKETPLACE := .dev-marketplace
 
-.PHONY: build test lint fmt install install-go check version-check release-check release-build release
+.PHONY: build test test-mod lint fmt install install-go check version-check release-check release-build release
 
 # The launcher in bin/ runs the binary named for this platform, so a checkout
 # builds under that name and the hook command works against the working tree.
@@ -15,6 +15,12 @@ build:
 
 test:
 	go test -race ./...
+
+# The hooks module in hooks/ is TypeScript that Claude Code runs, so Claude Code
+# is what checks it: validate type-checks the module, test runs tests/*.test.ts.
+test-mod:
+	claude plugin validate --strict .
+	claude plugin test .
 
 lint:
 	golangci-lint run
@@ -40,7 +46,7 @@ install: build
 install-go:
 	go install .
 
-check: test lint version-check
+check: test test-mod lint version-check
 
 # The plugin manifest keys the install cache and the marketplace entry is what a
 # reader browsing the catalogue sees, so a bump applied to one and not the other

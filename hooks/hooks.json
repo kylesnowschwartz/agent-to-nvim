@@ -1,5 +1,6 @@
 {
-  "description": "Hand a plan to nvim for review before Claude Code acts on it",
+  "description": "Hand a plan to nvim for review before Claude Code acts on it, and open a clicked file path in the terminal editor",
+  "modules": ["./register.ts"],
   "hooks": {
     "PermissionRequest": [
       {

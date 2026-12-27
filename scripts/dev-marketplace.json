@@ -11,7 +11,7 @@
     {
       "name": "agent-to-nvim",
       "source": "./plugin",
-      "description": "Review a plan and edit a draft in nvim: plan mode opens in a tmux window instead of a browser, and a draft headed anywhere outside the conversation is handed over the same way",
+      "description": "Review a plan and edit a draft in nvim, and open a clicked file path in your editor: plan mode opens in a tmux window instead of a browser, a draft headed anywhere outside the conversation is handed over the same way, and a click on a file path in a reply or a tool row opens the file in a new tmux window",
       "category": "workflow"
     }
   ]

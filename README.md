@@ -21,7 +21,7 @@ Requires `tmux` and `nvim` on `PATH`. In Claude Code:
 ```
 
 Restart Claude Code once. The install brings the binary with it, along with the
-plan-review hook and the drafting skill.
+plan-review hook, the file path links, and the drafting skill.
 
 ## Handing over a draft
 
@@ -112,6 +112,18 @@ equivalent here; use `<leader>c` for it
 
 Turn off any other plan-review hook first: two answers to one request race.
 
+## Opening a file path
+
+| Where the path is | What you can click |
+| --- | --- |
+| A reply from Claude | Each path that names an existing text file. `src/app.ts:12` opens at line 12. |
+| The row of a `Read`, `Update`, or `Write` call | The path of the file, once the call has succeeded. |
+
+- **Click:** a plain click opens the file in a new tmux window beside Claude Code's window.
+- **Editor:** `$VISUAL`, then `$EDITOR`, then `nvim`.
+- **Requires:** Claude Code running inside tmux, in the fullscreen layout (`/tui fullscreen`).
+- **Row with a link:** drawn by the plugin in the form of Claude Code's own row, with the path in the link color.
+
 ## Claude Code skill
 
 The plugin also installs `/agent-to-nvim:agent-to-nvim`, which hands over the last
@@ -121,9 +133,10 @@ headed outside the conversation.
 ## Working on it
 
 `make install` builds the binary and installs the plugin from this checkout
-through a generated dev marketplace. `make check` runs tests, lint, and the
-version consistency check. Hook or skill changes reach Claude Code only after
-`/plugin uninstall` and `/plugin install` again.
+through a generated dev marketplace. `make check` runs the Go tests, the checks
+and tests of the hooks module, lint, and the version consistency check. Hook or
+skill changes reach Claude Code only after `/plugin uninstall` and
+`/plugin install` again.
 
 `make release TAG=vX.Y.Z` tags main once the tag matches the version in both
 manifests; GitHub Actions then cross-compiles the binaries and publishes the
